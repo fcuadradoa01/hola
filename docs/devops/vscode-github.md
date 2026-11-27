@@ -20,7 +20,7 @@ level: básico
 
 **Instalar mediante Winget:**
 
-``` Powershell
+``` BAT
 winget install --id Git.Git --exact --source winget
 ```
 
@@ -40,12 +40,20 @@ git --version
 
  ... nos deberia de devolver la versión instalada en el equipo, algo parecido a esto...
 
-```Poweshell
+``` BAT
 git version 2.5x.x.windows.x
 ```
+
 ## 2. Configurar la identidad de Git
 
+Una vez instalado Git, conviene indicarle quién eres. Esta información quedará asociada a los commits que realices.
 
+**Configurar nombre y correo:**
+
+``` BAT
+git config --global user.username "fcuadradoa01"
+git config --global user.email "fcuadradoa01@colacao.com"
+```
 
 
 
