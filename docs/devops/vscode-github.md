@@ -14,6 +14,11 @@ level: básico
 !!! info "Entorno"
     La guia la personalizaremos para trabajar en una máquina windows.
 
+## Resumen para principiantes
+
+|**ccción**|**comando**|**traducción humana**|
+|Descargar por primera vez|`clone`|Tráeme el repositorio|
+
 ## 1. Instalación de github
 
 `Git` es el programa que realmente habla con `GitHub`. **VS Code** solo se apoya en él.
@@ -69,19 +74,32 @@ git config --global --list
 ```
 
 !!! warning "Importante"
-    - Configurar `user.name` y `user.email` no significa iniciar sesión en GitHub. Son conceptos distintos.
+    - Configurar `user.name` y `user.email` no significa **iniciar sesión en GitHub**. Son conceptos distintos.
     
-    - `user.name` y `user.email` identifican al autor de los commits.
+    - `user.name` y `user.email` identifican al autor de los `commits`.
     
-    - La autenticación con GitHub permite acceder a los repositorios.
+    - La autenticación con GitHub (siguiente paso) permite acceder a los repositorios.
     
     - Ambas configuraciones suelen realizarse una sola vez por usuario y equipo.
 
 
+##Autenticarse con GitHub
+
+¿Cómo demuestra `Git` a `GitHub` que yo soy yo y que tengo permiso para acceder a un repositorio?
+
+!!! info "recuerda"
+    Hasta ahora Git sabe quién eres (nombre y correo), pero todavía no ha demostrado a `GitHub` que tiene permiso para acceder a tus repositorios.
 
 
 
-##autenticarse con GitHub
+!!! success "Objetivo"
+    Al terminar este punto debes entender que:
+    - Git y GitHub son cosas distintas.
+    - La identidad (user.name y user.email) no es un inicio de sesión.
+    - La autenticación suele realizarse una sola vez por equipo.
+    - Git Credential Manager guarda las credenciales para evitar introducirlas continuamente.
+    - La autenticación suele producirse automáticamente la primera vez que accedes a GitHub desde Git.
+
 
 ##Clonar un repositorio existente
 
