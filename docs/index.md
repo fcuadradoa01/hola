@@ -32,7 +32,7 @@
 
     <a href="cloud/" markdown>Ver contenidos →</a>
 
-- :material-cloud: DevOps
+- :material-cog-refresh: DevOps
 
     DevOps, Git, IaaC, etc.
 
