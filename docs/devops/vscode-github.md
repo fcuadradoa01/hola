@@ -11,10 +11,28 @@ level: básico
 
 # Visual Studio Code sobre GitHub
 
+!!! info "Entorno"
+    La guia la personalizaremos para trabajar en una máquina windows.
+
 ## 1. Instalación de github
 
+`Git` es el programa que realmente habla con `GitHub`. **VS Code** solo se apoya en él.
+
+**Instalar mediante Winget:**
+
+``` Powershell
+winget install --id Git.Git --exact --source winget
+```
+
+!!! success "explicación"
+    `--id Git.Git` → qué instalar.
+    `--exact` → coincidencia exacta.
+    `--source winget` → de dónde obtenerlo (repositorio)
 
 
+**Comprobar si Git ya está instalado:**
+
+`git --version`
 ---
 
 ## 📜 Créditos y Licencia
