@@ -16,8 +16,10 @@ level: básico
 
 ## Resumen para principiantes
 
-|**ccción**|**comando**|**traducción humana**|
-|Descargar por primera vez|`clone`|Tráeme el repositorio|
+| **accción**| **comando** | **traducción humana** |
+| Descargar por primera vez | `clone` | Tráeme el repositorio |
+| Descargar actualizaciones | `pull` | Tráeme los cambios nuevos |
+| Subir mis cambios | `push` | Envía mis cambios a GitHub |
 
 ## 1. Instalación de github
 
