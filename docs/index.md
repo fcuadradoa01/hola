@@ -32,4 +32,10 @@
 
     <a href="cloud/" markdown>Ver contenidos →</a>
 
+- :material-cloud: DevOps
+
+    DevOps, Git, IaaC, etc.
+
+    <a href="devops/" markdown>Ver contenidos →</a>
+
 </div>
