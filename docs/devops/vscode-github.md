@@ -26,13 +26,29 @@ winget install --id Git.Git --exact --source winget
 
 !!! success "explicación"
     `--id Git.Git` → qué instalar.
+
     `--exact` → coincidencia exacta.
+
     `--source winget` → de dónde obtenerlo (repositorio)
 
 
 **Comprobar si Git ya está instalado:**
 
-`git --version`
+```
+git --version
+```
+
+ ... nos deberia de devolver la versión instalada en el equipo, algo parecido a esto...
+
+```Poweshell
+git version 2.5x.x.windows.x
+```
+## 2. Configurar la identidad de Git
+
+
+
+
+
 ---
 
 ## 📜 Créditos y Licencia
