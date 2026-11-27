@@ -9,7 +9,7 @@ tags:
 level: básico
 ---
 
-# Visual Studio Code sobre GitHub
+# Visual Studio Code sobre Git
 
 !!! info "Entorno"
     La guia la personalizaremos para trabajar en una máquina windows.
@@ -21,8 +21,9 @@ level: básico
 | Descargar por primera vez | `clone` | Tráeme el repositorio |
 | Descargar actualizaciones | `pull` | Tráeme los cambios nuevos |
 | Subir mis cambios | `push` | Envía mis cambios a GitHub |
+| Ver el estado actual | `status` | Dime qué ha cambiado |
 
-## 1. Instalación de github
+## 1. Instalación de `Git`
 
 `Git` es el programa que realmente habla con `GitHub`. **VS Code** solo se apoya en él.
 
@@ -59,7 +60,7 @@ Una vez instalado `Git`, necesitamos indicarle quién eres. Esta información qu
 **Configurar nombre y correo:**
 
 ``` BAT
-git config --global user.username "fcuadradoa01"
+git config --global user.name "fcuadradoa01"
 git config --global user.email "fcuadradoa01@colacao.com"
 ```
 
@@ -85,26 +86,16 @@ git config --global --list
     
     - Ambas configuraciones suelen realizarse una sola vez por usuario y equipo.
 
-
-##Autenticarse con GitHub
-
-¿Cómo demuestra `Git` a `GitHub` que yo soy yo y que tengo permiso para acceder a un repositorio?
-
 !!! info "recuerda"
     Hasta ahora Git sabe quién eres (nombre y correo), pero todavía no ha demostrado a `GitHub` que tiene permiso para acceder a tus repositorios.
 
 
 
-!!! success "Objetivo"
-    Al terminar este punto debes entender que:
-    - Git y GitHub son cosas distintas.
-    - La identidad (user.name y user.email) no es un inicio de sesión.
-    - La autenticación suele realizarse una sola vez por equipo.
-    - Git Credential Manager guarda las credenciales para evitar introducirlas continuamente.
-    - La autenticación suele producirse automáticamente la primera vez que accedes a GitHub desde Git.
+##3. Clonar un repositorio existente
 
+!!! info "Autenticación"
+    Si el repositorio es **privado**, `GitHub` solicitará autenticación. Normalmente se abrirá el navegador para iniciar sesión y las credenciales quedarán almacenadas en Windows (para tú usuario) para futuros accesos.
 
-##Clonar un repositorio existente
 
 ##Abrir el repositorio en VS Code
 
