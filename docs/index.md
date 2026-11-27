@@ -34,7 +34,7 @@
 
 - :material-cog-refresh: DevOps
 
-    DevOps, Git, IaaC, etc.
+    DevDevelopment (desarrollo) y Operations (operaciones): Git, IaaC, etc.
 
     <a href="devops/" markdown>Ver contenidos →</a>
 

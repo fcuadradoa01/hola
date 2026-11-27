@@ -69,3 +69,5 @@ nav:
   - 🐳 docker: docker/index.md
 
   - ☁️ cloud: cloud/index.md
+
+  - 🚀 devops: devops/index.md

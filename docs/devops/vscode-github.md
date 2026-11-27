@@ -16,7 +16,8 @@ level: básico
 
 ## Resumen para principiantes
 
-| **accción**| **comando** | **traducción humana** |
+| **accción** | **comando** | **traducción humana** |
+| :--- | :--- | :--- |
 | Descargar por primera vez | `clone` | Tráeme el repositorio |
 | Descargar actualizaciones | `pull` | Tráeme los cambios nuevos |
 | Subir mis cambios | `push` | Envía mis cambios a GitHub |
