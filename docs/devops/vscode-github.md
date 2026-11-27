@@ -46,7 +46,7 @@ git version 2.5x.x.windows.x
 
 ## 2. Configurar la identidad de Git
 
-Una vez instalado Git, conviene indicarle quién eres. Esta información quedará asociada a los commits que realices.
+Una vez instalado `Git`, necesitamos indicarle quién eres. Esta información quedará asociada a los `commits` que realices.
 
 **Configurar nombre y correo:**
 
@@ -55,6 +55,47 @@ git config --global user.username "fcuadradoa01"
 git config --global user.email "fcuadradoa01@colacao.com"
 ```
 
+**Comprobar la configuración**
+
+``` BAT
+git config --global user.name
+git config --global user.email
+```
+
+... o ver toda la configuración global:
+
+``` BAT
+git config --global --list
+```
+
+!!! warning "Importante"
+    - Configurar `user.name` y `user.email` no significa iniciar sesión en GitHub. Son conceptos distintos.
+    
+    - `user.name` y `user.email` identifican al autor de los commits.
+    
+    - La autenticación con GitHub permite acceder a los repositorios.
+    
+    - Ambas configuraciones suelen realizarse una sola vez por usuario y equipo.
+
+
+
+
+
+##autenticarse con GitHub
+
+##Clonar un repositorio existente
+
+##Abrir el repositorio en VS Code
+
+##Comprobar qué repositorio está asociado
+
+##Descargar cambios del repositorio
+
+##Subir cambios
+
+##Trabajar con varios repositorios
+
+##Saber a qué cuenta GitHub estoy conectado
 
 
 ---
