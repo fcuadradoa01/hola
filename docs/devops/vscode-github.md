@@ -89,15 +89,84 @@ git config --global --list
 !!! info "recuerda"
     Hasta ahora Git sabe quién eres (nombre y correo), pero todavía no ha demostrado a `GitHub` que tiene permiso para acceder a tus repositorios.
 
-
-
 ##3. Clonar un repositorio existente
 
 !!! info "Autenticación"
     Si el repositorio es **privado**, `GitHub` solicitará autenticación. Normalmente se abrirá el navegador para iniciar sesión y las credenciales quedarán almacenadas en Windows (para tú usuario) para futuros accesos.
 
 
-##Abrir el repositorio en VS Code
+## 3. Clonar un repositorio existente
+
+Clonar un repositorio significa descargar una copia completa de un proyecto de `GitHub` en nuestro equipo local.
+
+### Obtener la URL del repositorio
+
+Desde la página del repositorio en GitHub pulsaremos sobre el botón **Code** y copiaremos la dirección HTTPS del repositorio.
+
+Ejemplo:
+
+```text
+https://github.com/fcuadradoa01/aws-user-data.git
+```
+
+### Elegir la carpeta de trabajo
+
+En este ejemplo almacenaremos los repositorios dentro de:
+
+```BAT
+C:\Repos
+```
+... y desde esa ruta ejecutamos el comando...
+
+### Clonar el repositorio
+
+Ejecutamos:
+
+```BAT
+git clone https://github.com/fcuadradoa01/aws-user-data.git
+```
+
+Salida esperada:
+
+```text
+Cloning into 'user-data'...
+Receiving objects: 100% (...)
+Resolving deltas: 100% (...)
+```
+
+Al finalizar se habrá creado una nueva carpeta:
+
+```BAT
+C:\Repos\aws-user-data
+```
+
+que contendrá todos los archivos del proyecto.
+
+!!! success "Resultado"
+    Ya disponemos de una **copia local** del repositorio y podemos comenzar a trabajar sobre ella.
+
+!!! info "Autenticación"
+    Si el repositorio es **privado**, GitHub solicitará autenticación. Normalmente se abrirá el navegador para iniciar sesión y las credenciales quedarán almacenadas en Windows para futuros accesos.
+
+!!! tip "Repositorios públicos"
+    Los repositorios públicos pueden clonarse sin necesidad de autenticarse en GitHub.
+
+
+## 4. Abrir el repositorio en VS Code
+
+Nos situamos dentro de la carpeta del repositorio y ejecutamos:
+
+```BAT
+code .
+```
+
+El punto (`.`) indica que se abra la carpeta actual.
+
+VS Code detectará automáticamente que se trata de un repositorio Git y habilitará las funciones de control de versiones.
+
+!!! success "Resultado"
+    Ya estamos trabajando sobre el repositorio local desde Visual Studio Code.
+
 
 ##Comprobar qué repositorio está asociado
 
