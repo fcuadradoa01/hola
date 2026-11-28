@@ -27,7 +27,7 @@ level: básico
 
 `Git` es el programa que realmente habla con `GitHub`. **VS Code** solo se apoya en él.
 
-**Instalar mediante Winget:**
+### Instalar mediante `winget`
 
 ``` BAT
 winget install --id Git.Git --exact --source winget
@@ -41,7 +41,7 @@ winget install --id Git.Git --exact --source winget
     `--source winget` → de dónde obtenerlo (repositorio)
 
 
-**Comprobar si Git ya está instalado:**
+### Comprobar si Git ya está instalado
 
 ```
 git --version
@@ -57,14 +57,14 @@ git version 2.5x.x.windows.x
 
 Una vez instalado `Git`, necesitamos indicarle quién eres. Esta información quedará asociada a los `commits` que realices.
 
-**Configurar nombre y correo:**
+### Configurar nombre y correo
 
 ``` BAT
 git config --global user.name "fcuadradoa01"
 git config --global user.email "fcuadradoa01@colacao.com"
 ```
 
-**Comprobar la configuración**
+### Comprobar la configuración
 
 ``` BAT
 git config --global user.name
@@ -89,15 +89,15 @@ git config --global --list
 !!! info "recuerda"
     Hasta ahora Git sabe quién eres (nombre y correo), pero todavía no ha demostrado a `GitHub` que tiene permiso para acceder a tus repositorios.
 
-##3. Clonar un repositorio existente
-
-!!! info "Autenticación"
-    Si el repositorio es **privado**, `GitHub` solicitará autenticación. Normalmente se abrirá el navegador para iniciar sesión y las credenciales quedarán almacenadas en Windows (para tú usuario) para futuros accesos.
-
 
 ## 3. Clonar un repositorio existente
 
 Clonar un repositorio significa descargar una copia completa de un proyecto de `GitHub` en nuestro equipo local.
+
+
+!!! info "Autenticación"
+    Si el repositorio es **privado**, `GitHub` solicitará autenticación. Normalmente se abrirá el navegador para iniciar sesión y las credenciales quedarán almacenadas en Windows (para tú usuario) para futuros accesos.
+
 
 ### Obtener la URL del repositorio
 
@@ -129,7 +129,7 @@ git clone https://github.com/fcuadradoa01/aws-user-data.git
 Salida esperada:
 
 ```text
-Cloning into 'user-data'...
+Cloning into 'aws-user-data'...
 Receiving objects: 100% (...)
 Resolving deltas: 100% (...)
 ```
@@ -168,7 +168,88 @@ VS Code detectará automáticamente que se trata de un repositorio Git y habilit
     Ya estamos trabajando sobre el repositorio local desde Visual Studio Code.
 
 
-##Comprobar qué repositorio está asociado
+## 5. Comprobar qué repositorio está asociado
+
+Cuando abrimos una carpeta en `VS Code`, puede surgir la duda de si realmente estamos trabajando sobre el repositorio correcto.
+
+### Comprobar la carpeta actual
+
+Desde la terminal integrada de `VS Code` podemos ejecutar:
+
+```BAT
+cd
+```
+
+o
+
+```BAT
+pwd
+```
+
+(según el terminal utilizado)
+
+Ejemplo:
+
+```text
+C:\Repos\user-data
+```
+
+### Comprobar la URL del repositorio remoto
+
+Git guarda la dirección del repositorio de origen (remoto) al que está vinculado nuestro proyecto.
+
+Para consultarla:
+
+```BAT
+git remote -v
+```
+
+Ejemplo de salida:
+
+```text
+origin  https://github.com/fcuadradoa01/aws-user-data.git (fetch)
+origin  https://github.com/fcuadradoa01/aws-user-data.git (push)
+```
+
+### Interpretar el resultado
+
+En la salida anterior:
+
+- `origin` es el nombre asignado al repositorio remoto principal.
+- `(fetch)` indica la dirección utilizada para descargar cambios.
+- `(push)` indica la dirección utilizada para subir cambios.
+- Ambas suelen ser iguales.
+
+!!! success "Resultado"
+    Ahora sabemos exactamente qué repositorio de GitHub está asociado a nuestra carpeta local.
+
+### Ver información resumida del repositorio
+
+También podemos ejecutar:
+
+```BAT
+git status
+```
+
+Ejemplo:
+
+```text
+On branch main
+Your branch is up to date with 'origin/main'.
+
+nothing to commit, working tree clean
+```
+
+Esta información nos indica:
+
+- La rama actual (`main`).
+- Si estamos sincronizados con GitHub.
+- Si existen archivos pendientes de guardar en Git.
+
+!!! tip "Consejo"
+    Cuando tengas dudas sobre qué repositorio has abierto o si estás trabajando en la carpeta correcta, los comandos `git remote -v` y `git status` suelen ser los primeros que conviene ejecutar.
+
+
 
 ##Descargar cambios del repositorio
 
