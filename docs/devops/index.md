@@ -6,7 +6,7 @@
     
     ---
 
-    Conectar VSCode con mi repositorio y sincronizarlo con GitHub.
+    Trabajando con Github desde VSCode con mi repositorio y sincronizarlo.
 
     [:octicons-arrow-right-24: Abrir guía](vscode-github.md)
 
