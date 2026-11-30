@@ -1,5 +1,5 @@
 ---
-title: "Visual Studio Code sobre GitHub"
+title: "Domina Git y GitHub desde Visual Studio Code (sin pelearte con la consola)"
 
 tags:
   - vscode
@@ -9,7 +9,7 @@ tags:
 level: básico
 ---
 
-# Visual Studio Code sobre Git
+# Domina Git y GitHub desde Visual Studio Code (sin pelearte con la consola)
 
 !!! info "Entorno"
     La guia la personalizaremos para trabajar en una máquina windows.
@@ -157,7 +157,7 @@ code .
 
 El punto (`.`) indica que se abra la carpeta actual.
 
-VS Code detectará automáticamente que se trata de un repositorio Git y habilitará las funciones de control de versiones.
+VS Code **detectará automáticamente** que se trata de un repositorio `Git` y habilitará las funciones de control de versiones.
 
 !!! success "Resultado"
     Ya estamos trabajando sobre el repositorio local desde Visual Studio Code.
@@ -171,9 +171,6 @@ Si en algún momento tienes dudas sobre en qué carpeta estás o a qué reposito
 | **Carpeta abierta** | Mira el nombre de la carpeta raíz en el **Explorador** (barra lateral izquierda) o en la barra superior de la ventana. | `cd` |
 | **Rama activa** | Mira la esquina **inferior izquierda** de la ventana de VS Code (por ejemplo, `main`). | `git status` |
 | **URL de GitHub asociada** | Abre el panel de Control de código fuente (`Ctrl + Shift + G`) → menú `...` → **Remote** → **Remove Remote** (solo para leer la URL asignada a `origin`, sin pulsar encima). | `git remote -v` |
-
-!!! tip "Consejo"
-    En el día a día basta con fijarse en el **nombre de la carpeta en el Explorador** y en la **rama de la esquina inferior izquierda** para confirmar que estás trabajando en el sitio correcto.
 
 !!! tip "Consejo"
     En el día a día basta con fijarse en el nombre de la carpeta en el Explorador y en la rama de la esquina inferior izquierda para confirmar que estás trabajando en el sitio correcto.
@@ -218,7 +215,7 @@ Si haces **clic sobre cualquier archivo modificado (`M`)** dentro del panel de C
 
 Una vez que hemos editado nuestros archivos y revisado los cambios, el proceso para guardarlos y subirlos a GitHub desde VS Code consta de **tres pasos visuales** dentro del panel de **Control de código fuente** (`Ctrl + Shift + G`).
 
-### Paso 1: Preparar los cambios (*Stage Changes* / `git add`)
+### Preparar los cambios (*Stage Changes* / `git add`)
 
 Antes de guardar una versión, debemos indicar qué archivos queremos incluir en ella.
 
@@ -230,7 +227,7 @@ Antes de guardar una versión, debemos indicar qué archivos queremos incluir en
 
 El archivo pasará automáticamente a una sección superior llamada **Staged Changes** (Cambios preparados).
 
-### Paso 2: Confirmar los cambios (*Commit* / `git commit`)
+### Confirmar los cambios (*Commit* / `git commit`)
 
 Ahora vamos a guardar una "foto" permanente de esos archivos preparados en nuestro historial local.
 
@@ -240,7 +237,7 @@ Ahora vamos a guardar una "foto" permanente de esos archivos preparados en nuest
 !!! warning "Importante"
     Al pulsar **Commit**, los cambios quedan guardados **únicamente en tu equipo local**. Todavía no están en GitHub.
 
-### Paso 3: Sincronizar con GitHub (*Sync Changes* / `pull` + `push`)
+### Sincronizar con GitHub (*Sync Changes* / `pull` + `push`)
 
 Tras hacer el *commit*, el botón azul principal cambiará automáticamente a **Sync Changes** (Sincronizar cambios), acompañado de una flecha hacia arriba (`↑`) con el número de *commits* pendientes de subir.
 
