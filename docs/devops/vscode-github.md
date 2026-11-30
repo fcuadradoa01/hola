@@ -11,8 +11,24 @@ level: básico
 
 # Domina Git y GitHub desde Visual Studio Code (sin pelearte con la consola)
 
-!!! info "Entorno"
-    La guia la personalizaremos para trabajar en una máquina windows.
+!!! info "Entorno y requisitos previos"
+    Para seguir esta guía partiremos del siguiente escenario:
+    - **Trabajo en local:** los archivos y repositorios residen directamente en tu ordenador.
+    - **Sistema operativo:** Windows.
+    - **Editor:** Visual Studio Code ya instalado en el equipo.
+
+## Git vs. GitHub: qué es cada cosa
+
+Aunque casi siempre los nombramos juntos, **no son lo mismo** ni cumplen la misma función:
+
+| **Aspecto** | **Git** | **GitHub** |
+| :--- | :--- | :--- |
+| **Qué es** | Un sistema de control de versiones que guarda el historial de cambios de tu código. | Una plataforma web que aloja repositorios Git en la nube y facilita colaborar. |
+| **Dónde vive** | Instalado **en tu equipo local** (en Windows). Funciona sin internet. | En **internet** (`github.com`). Requiere conexión y cuenta de usuario. |
+| **Analogía rápida** | El motor de guardado y versiones en tu disco duro. | La estantería o nube donde guardas y compartes tus proyectos. |
+
+!!! tip "Idea clave para clase"
+    Puedes usar **Git** en tu ordenador sin tener cuenta en **GitHub**, pero para respaldar tus repositorios en la nube o compartirlos necesitas **GitHub**.
 
 ## Resumen para principiantes
 
