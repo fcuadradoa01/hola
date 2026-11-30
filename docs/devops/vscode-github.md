@@ -17,7 +17,7 @@ level: básico
     - **Sistema operativo:** Windows.
     - **Editor:** Visual Studio Code ya instalado en el equipo.
 
-## Git vs. GitHub: qué es cada cosa
+## Git vs. GitHub: qué es cada cosa.
 
 Aunque casi siempre los nombramos juntos, **no son lo mismo** ni cumplen la misma función:
 
