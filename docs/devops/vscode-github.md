@@ -214,7 +214,7 @@ Si haces **clic sobre cualquier archivo modificado (`M`)** dentro del panel de C
 !!! tip "Consejo"
     Acostúmbrate a revisar esta vista comparativa antes de subir cambios: te evitará subir código roto, pruebas temporales o archivos modificados por error.
 
-## 7. El ciclo de trabajo diario desde VS Code (`Stage`, `Commit` y `Sync`)
+## 6. El ciclo de trabajo diario desde VS Code (`Stage`, `Commit` y `Sync`)
 
 Una vez que hemos editado nuestros archivos y revisado los cambios, el proceso para guardarlos y subirlos a GitHub desde VS Code consta de **tres pasos visuales** dentro del panel de **Control de código fuente** (`Ctrl + Shift + G`).
 
