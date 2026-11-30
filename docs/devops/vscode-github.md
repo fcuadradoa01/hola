@@ -162,89 +162,23 @@ VS Code detectará automáticamente que se trata de un repositorio Git y habilit
 !!! success "Resultado"
     Ya estamos trabajando sobre el repositorio local desde Visual Studio Code.
 
+### Comprobación rápida del repositorio
 
-## 5. Comprobar qué repositorio está asociado
+Si en algún momento tienes dudas sobre en qué carpeta estás o a qué repositorio de GitHub apunta tu proyecto, puedes comprobarlo sin salir de VS Code:
 
-Cuando abrimos una carpeta en `VS Code`, puede surgir la duda de si realmente estamos trabajando sobre el repositorio correcto.
-
-### Comprobar la carpeta actual
-
-Desde la terminal integrada de `VS Code` podemos ejecutar:
-
-```BAT
-cd
-```
-
-o si estuvieramos en unix/linux:
-
-```BAT
-pwd
-```
-
-(según el terminal utilizado)
-
-Ejemplo:
-
-```BAT
-C:\Repos\aws-user-data
-```
-
-### Comprobar la URL del repositorio remoto
-
-Git guarda la dirección del repositorio de origen (remoto) al que está vinculado nuestro proyecto.
-
-Para consultarla:
-
-```BAT
-git remote -v
-```
-
-Ejemplo de salida:
-
-```text
-origin  https://github.com/fcuadradoa01/aws-user-data.git (fetch)
-origin  https://github.com/fcuadradoa01/aws-user-data.git (push)
-```
-
-### Interpretar el resultado
-
-En la salida anterior:
-
-- `origin` es el nombre asignado al repositorio remoto principal.
-- `(fetch)` indica la dirección utilizada para descargar cambios.
-- `(push)` indica la dirección utilizada para subir cambios.
-- Ambas suelen ser iguales.
-
-!!! success "Resultado"
-    Ahora sabemos exactamente qué repositorio de GitHub está asociado a nuestra carpeta local.
-
-### Ver información resumida del repositorio
-
-También podemos ejecutar:
-
-```BAT
-git status
-```
-
-Ejemplo:
-
-```text
-On branch main
-Your branch is up to date with 'origin/main'.
-
-nothing to commit, working tree clean
-```
-
-Esta información nos indica:
-
-- La rama actual (`main`).
-- Si estamos sincronizados con GitHub.
-- Si existen archivos pendientes de guardar en Git.
+| **Qué quieres comprobar** | **Cómo verlo visualmente (VS Code)** | **Alternativa en terminal** |
+| :--- | :--- | :--- |
+| **Carpeta abierta** | Mira el nombre de la carpeta raíz en el **Explorador** (barra lateral izquierda) o en la barra superior de la ventana. | `cd` |
+| **Rama activa** | Mira la esquina **inferior izquierda** de la ventana de VS Code (por ejemplo, `main`). | `git status` |
+| **URL de GitHub asociada** | Abre el panel de Control de código fuente (`Ctrl + Shift + G`) → menú `...` → **Remote** → **Remove Remote** (solo para leer la URL asignada a `origin`, sin pulsar encima). | `git remote -v` |
 
 !!! tip "Consejo"
-    Cuando tengas dudas sobre qué repositorio has abierto o si estás trabajando en la carpeta correcta, los comandos `git remote -v` y `git status` suelen ser los primeros que conviene ejecutar.
+    En el día a día basta con fijarse en el **nombre de la carpeta en el Explorador** y en la **rama de la esquina inferior izquierda** para confirmar que estás trabajando en el sitio correcto.
 
-## 6. Conocer el panel de Control de Código Fuente en VS Code
+!!! tip "Consejo"
+    En el día a día basta con fijarse en el nombre de la carpeta en el Explorador y en la rama de la esquina inferior izquierda para confirmar que estás trabajando en el sitio correcto.
+
+## 5. Conocer el panel de Control de Código Fuente en VS Code
 
 A partir de este punto dejaremos la terminal en un segundo plano y trabajaremos directamente desde la interfaz visual de **Visual Studio Code**.
 
@@ -280,6 +214,49 @@ Si haces **clic sobre cualquier archivo modificado (`M`)** dentro del panel de C
 !!! tip "Consejo"
     Acostúmbrate a revisar esta vista comparativa antes de subir cambios: te evitará subir código roto, pruebas temporales o archivos modificados por error.
 
+## 7. El ciclo de trabajo diario desde VS Code (`Stage`, `Commit` y `Sync`)
+
+Una vez que hemos editado nuestros archivos y revisado los cambios, el proceso para guardarlos y subirlos a GitHub desde VS Code consta de **tres pasos visuales** dentro del panel de **Control de código fuente** (`Ctrl + Shift + G`).
+
+### Paso 1: Preparar los cambios (*Stage Changes* / `git add`)
+
+Antes de guardar una versión, debemos indicar qué archivos queremos incluir en ella.
+
+1. En el panel de Control de código fuente, sitúa el ratón sobre el archivo que quieras incluir dentro de la lista **Changes** (Cambios).
+2. Pulsa sobre el icono **`+`** (*Stage Changes*) que aparece a la derecha del nombre del archivo.
+
+!!! tip "Preparar todos los archivos a la vez"
+    Si quieres incluir todos los archivos modificados de golpe, sitúa el ratón sobre el título **Changes** y pulsa el icono **`+`** (*Stage All Changes*) que aparece junto a él.
+
+El archivo pasará automáticamente a una sección superior llamada **Staged Changes** (Cambios preparados).
+
+### Paso 2: Confirmar los cambios (*Commit* / `git commit`)
+
+Ahora vamos a guardar una "foto" permanente de esos archivos preparados en nuestro historial local.
+
+1. En el cuadro de texto superior (donde pone *Message*), escribe una **descripción breve y clara** de lo que has hecho (por ejemplo: `Añade script de configuración inicial`).
+2. Pulsa el botón azul **Commit** (o el icono de verificación `✓` en la parte superior del panel).
+
+!!! warning "Importante"
+    Al pulsar **Commit**, los cambios quedan guardados **únicamente en tu equipo local**. Todavía no están en GitHub.
+
+### Paso 3: Sincronizar con GitHub (*Sync Changes* / `pull` + `push`)
+
+Tras hacer el *commit*, el botón azul principal cambiará automáticamente a **Sync Changes** (Sincronizar cambios), acompañado de una flecha hacia arriba (`↑`) con el número de *commits* pendientes de subir.
+
+1. Pulsa el botón azul **Sync Changes**.
+2. Si aparece un aviso preguntando si deseas descargar y enviar *commits* hacia `origin/main`, pulsa **OK** (puedes marcar la casilla *Don't Show Again* para futuras ocasiones).
+
+!!! success "Resultado"
+    VS Code ejecutará automáticamente un `git pull` (para traer posibles novedades de GitHub) seguido de un `git push` (para subir tus cambios). Si recargas la página de tu repositorio en GitHub, ya verás tus archivos actualizados.
+
+### Descargar cambios sin haber modificado nada (`Pull`)
+
+Si vas a empezar a trabajar y solo quieres asegurarte de tener la última versión que hay en GitHub:
+
+1. Abre el panel de **Control de código fuente** (`Ctrl + Shift + G`).
+2. Pulsa sobre los **tres puntos (`...`)** en la esquina superior derecha del panel.
+3. Selecciona **Pull**.
 
 ---
 
