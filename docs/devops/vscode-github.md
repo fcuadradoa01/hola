@@ -94,11 +94,6 @@ git config --global --list
 
 Clonar un repositorio significa descargar una copia completa de un proyecto de `GitHub` en nuestro equipo local.
 
-
-!!! info "Autenticación"
-    Si el repositorio es **privado**, `GitHub` solicitará autenticación. Normalmente se abrirá el navegador para iniciar sesión y las credenciales quedarán almacenadas en Windows (para tú usuario) para futuros accesos.
-
-
 ### Obtener la URL del repositorio
 
 Desde la página del repositorio en GitHub pulsaremos sobre el botón **Code** y copiaremos la dirección HTTPS del repositorio.
@@ -180,7 +175,7 @@ Desde la terminal integrada de `VS Code` podemos ejecutar:
 cd
 ```
 
-o
+o si estuvieramos en unix/linux:
 
 ```BAT
 pwd
@@ -190,8 +185,8 @@ pwd
 
 Ejemplo:
 
-```text
-C:\Repos\user-data
+```BAT
+C:\Repos\aws-user-data
 ```
 
 ### Comprobar la URL del repositorio remoto
@@ -249,15 +244,41 @@ Esta información nos indica:
 !!! tip "Consejo"
     Cuando tengas dudas sobre qué repositorio has abierto o si estás trabajando en la carpeta correcta, los comandos `git remote -v` y `git status` suelen ser los primeros que conviene ejecutar.
 
+## 6. Conocer el panel de Control de Código Fuente en VS Code
 
+A partir de este punto dejaremos la terminal en un segundo plano y trabajaremos directamente desde la interfaz visual de **Visual Studio Code**.
 
-##Descargar cambios del repositorio
+### Abrir el panel de Git
 
-##Subir cambios
+En la barra lateral izquierda de VS Code (Activity Bar) encontrarás el icono de **Control de código fuente** (*Source Control*), representado por una rama bifurcada.
 
-##Trabajar con varios repositorios
+- Puedes abrirlo haciendo clic sobre el icono.
+- O mediante el atajo de teclado: `Ctrl + Shift + G` (en Windows).
 
-##Saber a qué cuenta GitHub estoy conectado
+!!! info "Contador de cambios"
+    Cuando modifiques o crees algún archivo dentro de la carpeta del proyecto, aparecerá un **badge azul con un número** encima de este icono indicando cuántos archivos tienen cambios pendientes.
+
+### Entender las letras y colores de los archivos
+
+Cada vez que edites, añadas o borres un archivo en tu carpeta local, VS Code lo listará en el panel bajo la sección **Changes** (Cambios) acompañado de una letra y un color:
+
+| **Letra** | **Significado en inglés** | **Qué ha ocurrido en tu carpeta** |
+| :--- | :--- | :--- |
+| **`U`** | *Untracked* | Archivo **nuevo** que Git todavía no está vigilando. |
+| **`M`** | *Modified* | Archivo que ya existía en el repositorio y has **modificado**. |
+| **`D`** | *Deleted* | Archivo que has **eliminado** de tu carpeta local. |
+
+### Ver qué ha cambiado línea a línea (Vista *Diff*)
+
+Antes de guardar cambios en Git, es muy recomendable revisar qué has tocado exactamente.
+
+Si haces **clic sobre cualquier archivo modificado (`M`)** dentro del panel de Control de Código Fuente, VS Code abrirá una vista dividida en dos columnas:
+
+- **Izquierda (en rojo):** cómo estaba el archivo en el último guardado de Git.
+- **Derecha (en verde):** cómo está el archivo actualmente con tus modificaciones.
+
+!!! tip "Consejo"
+    Acostúmbrate a revisar esta vista comparativa antes de subir cambios: te evitará subir código roto, pruebas temporales o archivos modificados por error.
 
 
 ---
