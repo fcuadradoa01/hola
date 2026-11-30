@@ -2,7 +2,7 @@
 
 <div class="grid cards" markdown>
 
--   :material-code-brackets: **Domina Git y GitHub desde Visual Studio Code (sin pelearte con la consola)**
+-   :material-api: **Domina Git y GitHub desde Visual Studio Code (sin pelearte con la consola)**
     
     ---
 
