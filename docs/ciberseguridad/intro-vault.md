@@ -15,9 +15,29 @@ level: intermedio
 !!! success "Objetivo"
     aprender a almacenar secretos, recuperarlos y controlar quién puede acceder a ellos.
 
+¿Qué es Vault? ¿Para qué sirve?
+
 ## 1. Instalar HashiCorp Vault en Ubuntu Server
 
-¿Qué es Vault? ¿Para qué sirve?
+Antes de nada, actualizamos dependencias e instalamos binarios necesarios:
+
+``` bash
+sudo apt update
+sudo apt install -y wget gpg 
+``` 
+Vault no se instala desde los repositorios habituales de Ubuntu. Utilizaremos el repositorio oficial de HashiCorp.
+
+Primero descargamos su clave de firma:
+
+``` bash
+wget -O- https://apt.releases.hashicorp.com/gpg | sudo gpg --dearmor -o /usr/share/keyrings/hashicorp-archive-keyring.gpg
+```
+
+!!! tip "¿Qué acabamos de hacer?"
+    Hemos incorporado la clave pública que permitirá a APT verificar la firma de los paquetes publicados por HashiCorp.
+    Es una buena oportunidad para recordar la utilidad de la criptografía asimétrica.
+
+
 
 ## 2. Arrancar Vault y comprobar su funcionamiento
 

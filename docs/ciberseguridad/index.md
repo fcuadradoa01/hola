@@ -10,7 +10,7 @@
 
     [Abrir documento](OpenAI-1-el-incidente.md)
 
--   :material-shield-lock: **2 OpenAI Técnicas y medidas**
+-   :material-firewall: **2 OpenAI Técnicas y medidas**
 
     ---
 
@@ -50,7 +50,7 @@
 
     [Abrir documento](ssh-asimetrico.md)
 
--   :material-incognito: **Laboratorio: Introducción a la gestión de secretos con HashiCorp Vault**
+-   :material-shield-lock: **Laboratorio: Introducción a la gestión de secretos con HashiCorp Vault**
 
     ---
 
