@@ -15,7 +15,7 @@ level: intermedio
 
 **El problema: ¿dónde guardamos nuestras credenciales?**
 
-En la administración de sistemas y aplicaciones utilizamos constantemente información sensible: contraseñas, claves SSH, tokens de autenticación, claves de API, etc.
+En la administración de sistemas utilizamos constantemente información sensible: contraseñas, claves SSH, tokens de autenticación, claves de API, etc.
 
 Tradicionalmente, estos secretos se almacenan en archivos de configuración, scripts o incluso directamente en el código de las aplicaciones, lo que supone un riesgo de seguridad si alguien consigue acceder a ellos.
 
@@ -28,12 +28,11 @@ Para resolver estos problemas existen herramientas especializadas conocidas como
     Un gestor de secretos (Secrets Manager) es una herramienta diseñada para almacenar, proteger y gestionar de forma centralizada información sensible utilizada por usuarios, aplicaciones y servicios.
     En lugar de guardar las credenciales directamente en nuestras aplicaciones, estas pueden solicitarlas al gestor de secretos cuando las necesitan
 
+!!! notica "¿Qué es Vault? ¿Para qué sirve?"
+    _HashiCorp Vault_ es una herramienta de gestión de secretos que permite almacenar, proteger y controlar el acceso a información sensible, como contraseñas, claves de API, tokens y certificados.
 
 !!! success "Objetivo"
     Aprender a almacenar secretos, recuperarlos y controlar quién puede acceder a ellos.
-
-!!! notica "¿Qué es Vault? ¿Para qué sirve?"
-    __HashiCorp Vault__ es una herramienta de gestión de secretos que permite almacenar, proteger y controlar el acceso a información sensible, como contraseñas, claves de API, tokens y certificados.
 
 ## 1. Instalar HashiCorp Vault en Ubuntu Server
 
@@ -45,7 +44,7 @@ sudo apt install -y wget gpg
 ``` 
 Vault no se instala desde los repositorios habituales de Ubuntu. Utilizaremos el repositorio oficial de HashiCorp.
 
-Primero descargamos su clave de firma:
+Primero descargamos su clave (pública) de firma:
 
 ``` bash
 wget -O- https://apt.releases.hashicorp.com/gpg | sudo gpg --dearmor -o /usr/share/keyrings/hashicorp-archive-keyring.gpg
@@ -55,7 +54,25 @@ wget -O- https://apt.releases.hashicorp.com/gpg | sudo gpg --dearmor -o /usr/sha
     Hemos incorporado la clave pública que permitirá a APT verificar la firma de los paquetes publicados por HashiCorp.
     Es una buena oportunidad para recordar la utilidad de la criptografía asimétrica.
 
+Una vez incorporada la clave pública, añadimos el repositorio de HashiCorp a las fuentes de software de Ubuntu.
 
+``` bash
+echo "deb [signed-by=/usr/share/keyrings/hashicorp-archive-keyring.gpg] https://apt.releases.hashicorp.com $(. /etc/os-release && echo $VERSION_CODENAME) main" | sudo tee /etc/apt/sources.list.d/hashicorp.list
+``` 
+
+!!! tip "¿Qué acabamos de hacer?"
+    Hemos indicado a APT dónde encontrar los paquetes de HashiCorp y qué clave pública debe utilizar para verificar sus firmas.
+
+Actualizamos el índice de paquetes e instalamos la edición Community de Vault:
+
+``` bash
+sudo apt update
+sudo apt install -y vault
+```
+
+Comprobamos que Vault está instalado correctamente:
+
+``` vault version ```
 
 ## 2. Arrancar Vault y comprobar su funcionamiento
 

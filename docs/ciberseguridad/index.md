@@ -50,7 +50,7 @@
 
     [Abrir documento](ssh-asimetrico.md)
 
--   :material-shield-lock: **Laboratorio: Introducción a la gestión de secretos con HashiCorp Vault**
+-   :material-file-key: **Laboratorio: Introducción a la gestión de secretos con HashiCorp Vault**
 
     ---
 
