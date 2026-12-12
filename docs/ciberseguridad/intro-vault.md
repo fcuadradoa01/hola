@@ -12,10 +12,28 @@ level: intermedio
 
 # Laboratorio: Introducción a la gestión de secretos con HashiCorp Vault
 
-!!! success "Objetivo"
-    aprender a almacenar secretos, recuperarlos y controlar quién puede acceder a ellos.
 
-¿Qué es Vault? ¿Para qué sirve?
+**El problema: ¿dónde guardamos nuestras credenciales?**
+
+En la administración de sistemas y aplicaciones utilizamos constantemente información sensible: contraseñas, claves SSH, tokens de autenticación, claves de API, etc.
+
+Tradicionalmente, estos secretos se almacenan en archivos de configuración, scripts o incluso directamente en el código de las aplicaciones, lo que supone un riesgo de seguridad si alguien consigue acceder a ellos.
+
+Además, surgen otros desafíos: controlar quién puede acceder a cada secreto, distribuir las credenciales de forma segura, renovarlas periódicamente y auditar su uso.
+
+Para resolver estos problemas existen herramientas especializadas conocidas como gestores de secretos.
+
+
+!!! question "¿Qué es un gestor de secretos?"
+    Un gestor de secretos (Secrets Manager) es una herramienta diseñada para almacenar, proteger y gestionar de forma centralizada información sensible utilizada por usuarios, aplicaciones y servicios.
+    En lugar de guardar las credenciales directamente en nuestras aplicaciones, estas pueden solicitarlas al gestor de secretos cuando las necesitan
+
+
+!!! success "Objetivo"
+    Aprender a almacenar secretos, recuperarlos y controlar quién puede acceder a ellos.
+
+!!! notica "¿Qué es Vault? ¿Para qué sirve?"
+    __HashiCorp Vault__ es una herramienta de gestión de secretos que permite almacenar, proteger y controlar el acceso a información sensible, como contraseñas, claves de API, tokens y certificados.
 
 ## 1. Instalar HashiCorp Vault en Ubuntu Server
 
