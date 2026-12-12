@@ -82,19 +82,21 @@ vault version
 
 Tres conceptos antes de empezar a gestionar secretos:
 
-- Servidor Vault: es el proceso que gestiona los secretos, las autenticaciones y los permisos.
-- Cliente CLI: es la herramienta vault que utilizaremos desde la terminal para comunicarnos con el servidor.
-- Modo desarrollo (dev): permite experimentar con Vault sin realizar una configuración inicial compleja.
+- **Servidor Vault**: es el proceso que gestiona los secretos, las autenticaciones y los permisos.
+- **Cliente CLI**: es la herramienta vault que utilizaremos desde la terminal para comunicarnos con el servidor.
+- **Modo desarrollo (dev)**: permite experimentar con Vault sin realizar una configuración inicial compleja.
 
 !!! question "¿Por qué utilizamos Vault en modo desarrollo (dev)?"
     Porque nos permite empezar a trabajar sin tener que configurar previamente toda la infraestructura de seguridad que necesita Vault en **producción**, entre otras cuestiones necesitariamos un **certificado TSL**.
  
 También introduciremos tres cuestiones fundamentales:
+
 - Estado del servidor
 - Token de administración
 - Estado de sellado (sealed/unsealed).
 
 ### 2.2 Arrancar Vault en modo desarrollo
+
 Vault dispone de un modo desarrollo (dev), especialmente diseñado para realizar pruebas y aprender su funcionamiento.
 En este modo:
 
@@ -116,7 +118,8 @@ El servidor mostrará información sobre su configuración y funcionamiento. Ent
 - `Unseal Key`: clave que permitiría desbloquear el almacén.
 - `Root Token`: token de administración con permisos completos.
 
-!!! warning "Seguridad" El modo desarrollo es inseguro y nunca debe utilizarse en producción. El Root Token proporciona acceso administrativo completo y debe protegerse como cualquier otra credencial crítica.
+!!! warning "Seguridad"
+    El modo desarrollo es inseguro y nunca debe utilizarse en producción. El Root Token proporciona acceso administrativo completo y debe protegerse como cualquier otra credencial crítica.
 
 **No cierres esta terminal**. El servidor permanecerá ejecutándose en primer plano mientras realizamos el laboratorio.
 
