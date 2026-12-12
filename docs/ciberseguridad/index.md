@@ -49,4 +49,13 @@
     Acceso Seguro a Servidores Unix/Linux mediante SSH y Claves Asimétricas.
 
     [Abrir documento](ssh-asimetrico.md)
+
+-   :material-incognito: **Laboratorio: Introducción a la gestión de secretos con HashiCorp Vault**
+
+    ---
+
+    laboratorio muy práctico, sencillo y progresivo, pensado tanto para que los alumnos descubran HashiCorp Vault.
+
+    [Abrir documento](intro-vault.md)
+
 </div>
