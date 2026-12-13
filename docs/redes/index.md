@@ -18,6 +18,16 @@
 
     [:octicons-arrow-right-24: Abrir guía](guia-config-red-ubuntu.md)
 
+-   :material-router-network: **Iniciación a MikroTik en el aula**
+
+    ---
+
+    Laboratorio introducción routers MikroTik.
+
+    Laboratorio guidado para realizar en le aula sobre Mikrotik y RouterOS 7.
+
+    [:octicons-arrow-right-24: Abrir laboratorio](lab-aula-mikrotik.md)
+
 -   :material-router-network: **MikroTik Hardening**
 
     ---
