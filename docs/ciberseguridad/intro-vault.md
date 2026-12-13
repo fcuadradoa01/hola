@@ -100,11 +100,11 @@ También introduciremos tres cuestiones fundamentales:
 Vault dispone de un modo desarrollo (dev), especialmente diseñado para realizar pruebas y aprender su funcionamiento.
 En este modo:
 
-- El servidor se inicia automáticamente.
-- El almacén de secretos se inicializa y queda desbloqueado.
-- Se genera un token de administración con permisos completos.
-- Los secretos se almacenan en memoria y se pierden al detener el servidor.
-- Las comunicaciones locales utilizan HTTP, sin cifrado TLS.
+- 🚀 **Arranque automático:** el servidor Vault se inicia y queda operativo.
+- 🔓 **Almacén desbloqueado:** se inicializa automáticamente y queda listo para almacenar secretos.
+- 🔑 **Token de administración:** se genera un *Root Token* con permisos completos.
+- 🧠 **Almacenamiento temporal:** los secretos se guardan en memoria y desaparecen al detener el servidor.
+- 📢 **Comunicaciones sin cifrar:** se utiliza HTTP, sin protección TLS, adecuado únicamente para un entorno de laboratorio.
 
 Arrancamos Vault ejecutando:
 
@@ -210,7 +210,133 @@ Si la autenticación es correcta, Vault confirmará que hemos iniciado sesión.
 
 ## 3. Guardar nuestro primer secreto y recuperarlo
 
-Secrets Engines, secretos y rutas
+
+## 3. Guardar nuestro primer secreto y recuperarlo
+
+Ya tenemos el servidor Vault funcionando y nos hemos autenticado mediante el **Root Token**. Ahora vamos a realizar nuestra primera operación: almacenar unas credenciales y recuperarlas posteriormente.
+
+### 3.1. Motores de secretos (Secrets Engines)
+
+Vault utiliza unos componentes llamados **Secrets Engines (motores de secretos)** para almacenar, generar o gestionar información sensible.
+
+Existen diferentes motores según el tipo de secreto que necesitemos gestionar. Por ejemplo:
+
+- **KV (Key-Value):** permite almacenar contraseñas, tokens y otros datos mediante pares clave-valor.
+- **Database:** permite generar credenciales temporales para acceder a bases de datos.
+- **PKI:** permite emitir y gestionar certificados digitales.
+
+En este laboratorio utilizaremos el motor **KV**, uno de los más sencillos para comenzar.
+
+!!! question "¿Qué es un par clave-valor?"
+    Es una forma de organizar información en la que cada dato tiene un nombre (clave) y un contenido (valor).
+
+    Por ejemplo, `usuario=admin` y `password=Prueba1234` son dos pares clave-valor.
+
+### 3.2. Guardar nuestro primer secreto
+
+En modo desarrollo, Vault dispone de un motor KV previamente habilitado en la ruta `secret/`.
+
+Vamos a almacenar unas credenciales ficticias para un servidor.
+
+Desde la terminal donde tenemos configurado el cliente CLI, ejecutamos:
+
+```bash
+vault kv put -mount=secret mi-servidor usuario=admin password=Prueba1234
+```
+
+Analicemos el comando:
+
+- `vault kv put`: almacena un secreto mediante el motor KV.
+- `-mount=secret`: indica el punto de montaje del motor de secretos.
+- `mi-servidor`: identifica el secreto que vamos a almacenar.
+- `usuario=admin`: primer par clave-valor.
+- `password=Prueba1234`: segundo par clave-valor.
+
+Si todo funciona correctamente, Vault mostrará una confirmación indicando que el secreto se ha almacenado.
+
+Entre la información devuelta encontraremos:
+
+```text
+====== Secret Path ======
+secret/data/mi-servidor
+
+======= Metadata =======
+Key                Value
+---                -----
+created_time       ...
+version            1
+```
+
+El valor `version: 1` indica que acabamos de crear la primera versión de nuestro secreto.
+
+!!! warning "Seguridad"
+    Hemos utilizado una contraseña ficticia porque, al escribirla directamente en el comando, quedará registrada en el historial de Bash.
+
+    **Nunca debemos introducir contraseñas reales directamente en comandos que puedan quedar registrados en el historial.**
+
+### 3.3. Comprender las rutas de Vault
+
+Observa que Vault ha almacenado nuestro secreto en:
+
+`secret/data/mi-servidor`
+
+Esta ruta tiene tres componentes:
+
+| Elemento | Significado |
+|---|---|
+| `secret/` | Punto de montaje del motor KV. |
+| `data/` | Ruta interna de la API utilizada por KV versión 2. |
+| `mi-servidor` | Nombre que hemos elegido para nuestro secreto. |
+
+Estamos utilizando **KV versión 2 (KV v2)**, que permite mantener diferentes versiones de un mismo secreto.
+
+!!! tip "Importante"
+    Cuando utilizamos los comandos `vault kv`, no necesitamos escribir `data/`, porque la CLI construye automáticamente la ruta correspondiente.
+
+    Esta distinción será importante cuando trabajemos con las políticas de acceso.
+
+### 3.4. Recuperar nuestro secreto
+
+Ahora vamos a consultar las credenciales que acabamos de almacenar.
+
+Ejecutamos:
+
+```bash
+vault kv get -mount=secret mi-servidor
+```
+
+Vault devolverá la información almacenada, incluyendo los datos del secreto:
+
+```text
+======= Data =======
+Key         Value
+---         -----
+usuario     admin
+password    Prueba1234
+```
+
+Analicemos el comando:
+
+- `vault kv get`: recupera un secreto almacenado.
+- `-mount=secret`: indica el motor de secretos.
+- `mi-servidor`: identifica el secreto que queremos consultar.
+
+!!! tip "¿Qué acabamos de hacer?"
+    Hemos completado nuestro primer ciclo de gestión de secretos:
+
+    1. Almacenamos unas credenciales en Vault.
+    2. Vault las guardó mediante el motor KV.
+    3. Recuperamos las credenciales utilizando la CLI.
+
+    Además, no hemos tenido que introducir nuevamente el Root Token, porque el cliente conserva nuestra autenticación.
+
+!!! success "Comprobación"
+    Si hemos conseguido recuperar correctamente el usuario y la contraseña, hemos completado nuestro primer ejercicio de almacenamiento y recuperación de secretos con HashiCorp Vault.
+
+
+
+
+
 
 ## 4. Crear varios secretos y modificarlos
 
