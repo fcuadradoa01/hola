@@ -7,7 +7,12 @@
 
 En este laboratorio trabajarás con **routers MikroTik RouterOS 7, switches y dispositivos WiFi** para desplegar una infraestructura de red funcional y aplicar técnicas de **hardening, segmentación y seguridad perimetral**.
 
-Partiremos de un router recién reseteado, sin configuración previa. Tendrás que tomar el control del dispositivo, configurar sus interfaces, proporcionar conectividad a los clientes y, finalmente, securizar toda la infraestructura.
+Partiremos de un router recién reseteado, sin configuración previa. A partir de ahí, tendrás que superar los siguientes desafíos:
+
+- 🔓 Tomar el control del router y acceder a su administración.
+- 🔌 Configurar las interfaces y organizar las redes LAN, WLAN y WAN.
+- 🌐 Proporcionar conectividad a los equipos cableados e inalámbricos.
+- 🛡️ Securizar la infraestructura aplicando técnicas de hardening, segmentación y firewall.
 
 !!! tip "Nuestra misión"
     **Primero conseguiremos que la red funcione. Después aprenderemos a protegerla.**
