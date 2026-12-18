@@ -113,6 +113,8 @@ Específicamente, hace lo siguiente:
    ```
    La salida confirmará la creación de los metadatos y `version: 1` bajo la ruta interna `secret/data/mariadb/labuser`.
 
+!!! tip "clave/valor"
+    Con el motor de secretos KV (Key-Value) de HashiCorp Vault puedes definir tantos pares de clave/valor como necesites dentro de una misma ruta de secreto.
 ---
 
 ## Paso 5: Leer el secreto y conectarse a MariaDB
