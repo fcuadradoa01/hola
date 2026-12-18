@@ -58,4 +58,11 @@
 
     [Abrir documento](intro-vault.md)
 
+-   :material-file-key: **Laboratorio guiado: Secretos Vault sobre MariaDB**
+
+    ---
+
+    laboratorio muy práctico, sencillo y progresivo, para cargar Secrotso almacenados en HashiCorp Vault e interactuar con MariaDB.
+
+    [Abrir laboratorio](lab-vault-mariadb.md)
 </div>
