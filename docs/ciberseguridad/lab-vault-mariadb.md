@@ -1,14 +1,29 @@
+---
+title: "Laboratorio: Introducción a la gestión de secretos con HashiCorp Vault"
+tags:
+  - autenticación
+  - secretos
+  - credenciales
+  - vault
+  - hashicorp
+  - linux
+  - mariadb
+  - scripting
+level: intermedio
+---
+
 # Guía de Laboratorio: HashiCorp Vault (KV v2) y MariaDB en AWS EC2
 
 Esta guía describe los pasos prácticos para desplegar un entorno educativo todo-en-uno en una instancia **AWS EC2 (Ubuntu Server)** con **MariaDB** y **HashiCorp Vault** en modo `-dev`, almacenar credenciales usando el motor **KV v2** y acceder a ellas tanto desde la terminal como desde la interfaz web.
 
-> **Nota educativa:** En este laboratorio se utiliza el modo `-dev` de Vault y un token *root* predefinido (`token-clase-lab`) para simplificar la práctica en el aula. Estos ajustes no deben utilizarse en entornos de producción.
+!!! info "**Nota educativa:**"
+    En este laboratorio se utiliza el modo `-dev` de Vault y un token *root* predefinido (`token-clase-lab`) para simplificar la práctica en el aula. Estos ajustes no deben utilizarse en entornos de producción.
 
 ---
 
 ## Requisitos previos
 
-* Instancia **AWS EC2** con **Ubuntu Server**.
+* Una máquina con **Ubuntu Server** (para el laborotario nosotros utilizaremos **AWS EC2**),
 * Acceso por SSH a la instancia.
 * **MariaDB** y **HashiCorp Vault** instalados en la instancia.
 
@@ -20,6 +35,8 @@ Esta guía describe los pasos prácticos para desplegar un entorno educativo tod
    ```bash
    sudo mariadb
    ```
+!!! note "Recuerda"
+    `sudo` actúa como el acceso directo al usuario `root` de MariaDB sin necesidad de contraseña, pero técnicamente se debe al complemento de autenticación unix_socket (que viene activado por defecto desde MariaDB 10.4 en adelante).
 
 2. Crea la base de datos `lab_db` y el usuario `labuser` con permisos sobre ella:
    ```sql
@@ -43,7 +60,8 @@ Esta guía describe los pasos prácticos para desplegar un entorno educativo tod
    ```bash
    vault server -dev -dev-root-token-id="token-clase-lab"
    ```
-   > Deja esta terminal abierta para mantener el servidor activo. Vault escuchará en `http://127.0.0.1:8200` y arrancará desbloqueado (`Sealed: false`).
+!!! note "-dev"
+    Deja esta terminal abierta para mantener el servidor activo. Vault escuchará en `http://127.0.0.1:8200` y arrancará desbloqueado (`Sealed: false`).
 
 ---
 
@@ -53,6 +71,13 @@ Esta guía describe los pasos prácticos para desplegar un entorno educativo tod
    ```bash
    export VAULT_ADDR='http://127.0.0.1:8200'
    ```
+
+Específicamente, hace lo siguiente:
+
+- `export`: Define y exporta la variable para que esté disponible en la sesión actual de la terminal y en los procesos hijos que ejecutes desde ella.
+- `VAULT_ADDR`: Es el nombre oficial de la variable de entorno que el cliente de Vault busca de forma automática para saber a qué dirección debe enviar sus peticiones.
+- `[http://127.0.0.1:8200]`: Indica la dirección del servidor. 127.0.0.1 representa la máquina local (localhost) y 8200 es el puerto por defecto en el que se ejecuta Vault.
+
 
 2. Autentícate usando `vault login` para guardar la sesión en `~/.vault-token`:
    ```bash
