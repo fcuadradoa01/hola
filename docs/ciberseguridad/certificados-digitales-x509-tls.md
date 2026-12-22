@@ -15,10 +15,13 @@ level: intermedio
 
 ## 1. Introducción: ¿Qué problema resuelven los certificados web?
 
-Cuando un cliente se conecta a un servidor mediante **HTTPS**, necesita garantizar dos pilares básicos antes de intercambiar información sensible:
+Cuando un cliente se conecta a un servidor mediante **HTTPS**, necesita garantizar **tres pilares básicos** antes de intercambiar información sensible:
 
-1. **Confidencialidad e integridad:** Que terceros no puedan leer ni alterar los datos en tránsito (resuelto mediante el cifrado simétrico negociado durante el *TLS Handshake*).
-2. **Autenticidad:** Tener la certeza de que el servidor es realmente quien dice ser y no un atacante realizando un ataque *Man-in-the-Middle* (MitM). Este pilar se garantiza mediante los **certificados digitales X.509** y la **Infraestructura de Clave Pública (PKI)**.
+1. **Confidencialidad:** Que terceros no puedan leer los datos en tránsito (resuelto mediante el cifrado simétrico negociado durante el TLS Handshake).
+
+2. **Integridad:** Que los datos no puedan ser alterados ni manipulados en tránsito sin ser detectado (resuelto mediante códigos de autenticación de mensajes, como HMAC, o cifrados autenticados como AEAD/GCM negociados en el TLS Handshake).
+
+3. **Autenticidad:** Tener la certeza de que el servidor es realmente quien dice ser y no un atacante realizando un ataque *Man-in-the-Middle* (MitM). Este pilar se garantiza mediante los **certificados digitales X.509** y la **Infraestructura de Clave Pública (PKI)**.
 
 !!! info "TLS (Transport Layer Security)"
     Es el protocolo de comunicación segura (sucesor del antiguo SSL). Su trabajo es crear un "túnel cifrado" entre el cliente (navegador) y el servidor para que nadie pueda espiar ni modificar los datos que viajan por la red.
@@ -51,6 +54,18 @@ Un certificado digital es un documento electrónico firmado criptográficamente 
 * **Subject Alternative Name (SAN):** Lista real de dominios, subdominios o direcciones IP para los que el certificado es válido (ej. `DNS:miweb.duckdns.org`). **Nota importante:** Los navegadores modernos ignoran el *Common Name (CN)* si el dominio no figura explícitamente en el campo *SAN*.
 * **Key Usage / Extended Key Usage:** Restringe el propósito criptográfico del certificado (por ejemplo, *TLS Web Server Authentication*, impidiendo que un certificado de cliente se use como servidor).
 * **CRL Distribution Points / Authority Information Access (OCSP):** Direcciones URL donde el cliente puede consultar en tiempo real si el certificado ha sido revocado antes de su fecha de caducidad.
+
+
+### arbol
+
+Certificado X.509 (v3)
+ ├── Versión, número de serie, algoritmo de firma
+ ├── Emisor (CA) y validez (Not Before / Not After)
+ ├── Clave pública
+ └── Extensiones
+      ├── Key Usage / Extended Key Usage
+      ├── CRL / OCSP
+      └── Subject Alternative Name (SAN)  <-- aquí va la lista de identidades
 
 ---
 
