@@ -56,16 +56,27 @@ Un certificado digital es un documento electrónico firmado criptográficamente 
 * **CRL Distribution Points / Authority Information Access (OCSP):** Direcciones URL donde el cliente puede consultar en tiempo real si el certificado ha sido revocado antes de su fecha de caducidad.
 
 
-### arbol
+### Estructura en Árbol de un Certificado X.509 (v3)
 
-Certificado X.509 (v3)
- ├── Versión, número de serie, algoritmo de firma
- ├── Emisor (CA) y validez (Not Before / Not After)
- ├── Clave pública
- └── Extensiones
-      ├── Key Usage / Extended Key Usage
-      ├── CRL / OCSP
-      └── Subject Alternative Name (SAN)  <-- aquí va la lista de identidades
+```text
+Certificado Digital X.509 (v3)
+├── Version (v3)
+├── Serial Number (Número de serie único)
+├── Signature Algorithm (ej. sha256WithRSAEncryption, ecdsa-with-SHA256)
+├── Issuer / Emisor (ej. O = Let's Encrypt, CN = R10)
+├── Validity / Validez
+│   ├── Not Before (UTC)
+│   └── Not After (UTC)
+├── Subject / Sujeto
+│   └── Common Name (CN)
+├── Public Key Info (Algoritmo y clave pública: RSA 2048/4096 bits, ECC P-256)
+└── Extensiones críticas (v3)
+    ├── Subject Alternative Name (SAN) (ej. DNS:miweb.duckdns.org)
+    ├── Key Usage / Extended Key Usage (ej. TLS Web Server Authentication)
+    └── Revocación
+        ├── CRL Distribution Points (URLs)
+        └── Authority Information Access (OCSP)
+```
 
 ---
 
