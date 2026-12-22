@@ -1,12 +1,4 @@
-# Apuntes de Clase: Validación y Autenticidad de Certificados Digitales Web (X.509 y TLS)
-
-**Módulo:** Bastionado de redes y sistemas (5022)  
-**Curso:** Especialización en Ciberseguridad en Entornos de las Tecnologías de la Información  
-**Resultado de Aprendizaje 3:** Administra credenciales de acceso a sistemas informáticos aplicando los requisitos de funcionamiento y seguridad establecidos.
-* **CE 3.c:** Se ha comprobado la validez y la autenticidad de un certificado digital de un servicio web.
-* **CE 3.d:** Se han comparado certificados digitales válidos e inválidos por diferentes motivos.
-
----
+# Validación y Autenticidad de Certificados Digitales Web (X.509 y TLS)
 
 ## 1. Introducción: ¿Qué problema resuelven los certificados web?
 
@@ -14,6 +6,14 @@ Cuando un cliente se conecta a un servidor mediante **HTTPS**, necesita garantiz
 
 1. **Confidencialidad e integridad:** Que terceros no puedan leer ni alterar los datos en tránsito (resuelto mediante el cifrado simétrico negociado durante el *TLS Handshake*).
 2. **Autenticidad:** Tener la certeza de que el servidor es realmente quien dice ser y no un atacante realizando un ataque *Man-in-the-Middle* (MitM). Este pilar se garantiza mediante los **certificados digitales X.509** y la **Infraestructura de Clave Pública (PKI)**.
+
+!!! info "TLS (Transport Layer Security)"
+    Es el protocolo de comunicación segura (sucesor del antiguo SSL). Su trabajo es crear un "túnel cifrado" entre el cliente (navegador) y el servidor para que nadie pueda espiar ni modificar los datos que viajan por la red.
+    - Analogía: Es el furgón blindado que transporta la información de forma segura.
+
+!!! info "X.509"
+    Es el estándar internacional que define el formato de los certificados digitales. No cifra el tráfico; su función es acreditar la identidad del servidor vinculando su dominio con su clave pública mediante la firma de una Autoridad Certificadora (CA).
+    - Analogía: Es el DNI o pasaporte del conductor del furgón, que demuestra que pertenece a la empresa legítima antes de entregarle el paquete.
 
 ---
 
