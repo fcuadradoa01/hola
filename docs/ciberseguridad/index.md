@@ -10,7 +10,7 @@
 
     [Abrir documento](OpenAI-1-el-incidente.md)
 
--   :material-firewall: **2 OpenAI Técnicas y medidas**
+-   :material-server-network: **2 OpenAI Técnicas y medidas**
 
     ---
 
@@ -34,7 +34,7 @@
 
     [Abrir documento](totp-wp-2fa.md)
 
--   :material-lock: **Guía Didáctica: FIDO2 - autenticación resistente al phishing**
+-   :material-shield-lock: **Guía Didáctica: FIDO2 - autenticación resistente al phishing**
 
     ---
 
@@ -66,7 +66,7 @@
 
     [Abrir laboratorio](lab-vault-mariadb.md)
 
--   :material-file-key: **Validación y Autenticidad de Certificados Digitales Web (X.509 y TLS)**
+-   :material-certificate: **Validación y Autenticidad de Certificados Digitales Web (X.509 y TLS)**
 
     ---
 
