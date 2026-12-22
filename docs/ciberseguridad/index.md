@@ -65,4 +65,13 @@
     Práctico laboratorio, sencillo y progresivo, para cargar Secretos almacenados en HashiCorp Vault e interactuar con MariaDB.
 
     [Abrir laboratorio](lab-vault-mariadb.md)
+
+-   :material-file-key: **Validación y Autenticidad de Certificados Digitales Web (X.509 y TLS)**
+
+    ---
+
+    Validación y Autenticidad de Certificados Digitales Web (X.509 y TLS).
+
+    [Abrir documentación](certificados-digitales-x509-tls.md)
+
 </div>
